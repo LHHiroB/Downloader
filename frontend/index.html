@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloader</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Downloader</h1>
+            <div class="settings">
+                <span id="downloads-dir-lbl">Loading config...</span>
+                <span class="status-indicator" id="queue-status">Stopped</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section glass-panel">
+                <div class="input-controls" style="width: 100%; display: flex; align-items: stretch; gap: 0.5rem;">
+                    <textarea id="url-input" placeholder="Paste YouTube/TikTok URLs here (one per line)..." rows="3" style="flex: 1; padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.6); color: white; resize: vertical; font-family: inherit; font-size: 1rem;"></textarea>
+                    <button id="scan-btn" class="primary-btn" style="min-width: 100px;">Add URLs</button>
+                </div>
+
+                <div id="scan-results" class="scan-results" style="display: none; margin-top: 1.5rem; gap: 1rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                    <img id="scan-thumb" src="" alt="Thumbnail" style="width: 160px; height: 90px; object-fit: cover; border-radius: 4px;">
+                    <div class="scan-info" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 id="scan-title" style="margin-bottom: 0.25rem; font-size: 1.1rem;"></h3>
+                            <p id="scan-duration" style="color: var(--text-secondary); font-size: 0.9rem;"></p>
+                        </div>
+                        <div class="scan-actions" style="display: flex; gap: 1rem; margin-top: 0.5rem; align-items: center;">
+                            <select id="quality-select" class="dropdown-select">
+                                <!-- Populated dynamically -->
+                            </select>
+                            <button id="download-btn" class="success">Add to List</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="queue-section glass-panel">
+                <div class="queue-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2>Download Queue</h2>
+                    <div class="queue-controls" style="display: flex; gap: 0.5rem;">
+                        <button id="start-btn" class="control-btn success">Download</button>
+                        <button id="pause-btn" class="control-btn warning">Pause</button>
+                        <button id="resume-btn" class="control-btn success" style="display: none;">Resume</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="queue-table">
+                        <thead>
+                            <tr>
+                                <th>Info</th>
+                                <th>Quality</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Speed</th>
+                                <th>ETA</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queue-body">
+                            <!-- Tasks will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
